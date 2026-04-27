@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6.7: Your Character Meets the Algorithm - Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .lesson-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 {
+            color: #e65100;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip-box h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .script-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .script-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+        .timeline {
+            margin: 1rem 0;
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 1rem;
+            border-left: 3px solid #667eea;
+            padding-left: 1rem;
+        }
+        .timeline-time {
+            min-width: 100px;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        .timeline-content {
+            flex: 1;
+        }
+        .timeline-content ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .timeline-content li {
+            margin-bottom: 0.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: #f5f5f5;
+            font-weight: bold;
+        }
+        .rubric-table td:first-child {
+            width: 80px;
+            text-align: center;
+            font-weight: bold;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.4rem;
+        }
+        .perspective-card {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+        .perspective-card strong {
+            color: #667eea;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #45a049;
+        }
+        @media print {
+            .print-button {
+                display: none;
+            }
+            .header {
+                position: relative;
+            }
+            .nav-buttons {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .container {
+                height: auto;
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 6.7: Your Character Meets the Algorithm</h1>
+            <div class="subtitle">Teacher's Guide | Project Day</div>
+            <div class="lesson-info">Chapter 6: AI and High-Stakes Decisions</div>
+            <div class="nav-buttons">
+                <a href="#overview">Overview</a>
+                <a href="#imagination-first">Imagination First</a>
+                <a href="#objectives">Objectives</a>
+                <a href="#materials">Materials</a>
+                <a href="#preparation">Preparation</a>
+                <a href="#lesson-flow">Lesson Flow</a>
+                <a href="#facilitation">Facilitation</a>
+                <a href="#writing-time">Writing Time</a>
+                <a href="#comparison">Class Comparison</a>
+                <a href="#assessment">Assessment</a>
+            </div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">Print Guide</button>
+
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>Lesson Overview</h2>
+                <div class="highlight-box">
+                    <h4>The Big Idea</h4>
+                    <p>Creative writing offers a different way to understand algorithmic systems—not through analysis, but through experience. By placing their characters on the receiving end of AI decisions, students explore what it feels like to encounter processes that are powerful, consequential, and largely invisible. This Project Day synthesizes Chapter 6's conceptual work through narrative.</p>
+                </div>
+
+                <h3>Connection to Prior Learning</h3>
+                <p>This lesson draws on everything students have learned in Chapter 6:</p>
+                <ul>
+                    <li><strong>Lesson 6.2 (Hiring):</strong> Automated screening, rejection without explanation</li>
+                    <li><strong>Lesson 6.3 (Criminal Justice):</strong> Risk scores, multiple stakeholder perspectives</li>
+                    <li><strong>Lesson 6.4 (Fairness Lab):</strong> Different definitions producing different outcomes</li>
+                    <li><strong>Lesson 6.5 (Education):</strong> Algorithmic grading, admissions, surveillance</li>
+                    <li><strong>Lesson 6.6 (Accountability):</strong> Distributed responsibility, limited recourse</li>
+                </ul>
+                <p>Students now have conceptual vocabulary (fairness definitions, accountability gaps, deference to system output) that can inform their creative work—even if those terms never appear in their scenes.</p>
+
+                <h3>Why This Lesson Matters</h3>
+                <p>Analysis and narrative are complementary ways of knowing. Students who can articulate fairness tradeoffs may still not have internalized what it <em>feels like</em> to be affected by an algorithmic decision. Writing from a character's perspective requires empathy and imagination that pure analysis doesn't demand. The Class Comparison then surfaces patterns across student work, connecting individual creative choices back to shared conceptual understanding.</p>
+
+                <h3>The Literary Tradition Students Are Joining</h3>
+                <p>"Algorithmic Kafka" is a real strand in contemporary fiction. Cathy O'Neil's <em>Weapons of Math Destruction</em> opens with personal stories of people processed by opaque systems. Ted Chiang has explored adjacent territory. <em>Black Mirror</em> sits squarely here. You don't need to lecture students on this — but knowing the genre exists helps you validate their instincts when they reach for surveillance-state vibes or bureaucratic-horror tones. They're not inventing a literary mode from scratch; they're participating in a tradition.</p>
+            </section>
+
+            <!-- IMAGINATION FIRST SECTION -->
+            <section id="imagination-first" class="section">
+                <h2>Pedagogical Frame: Imagination First, AI as Collaborator</h2>
+
+                <div class="highlight-box">
+                    <h4>The Approach in One Sentence</h4>
+                    <p>AI is available and welcome as a writing partner — but the first ideas, the emotional core, and the small specific details that make the scene land should come from the student's own imagination.</p>
+                </div>
+
+                <h3>Why This Framing Matters</h3>
+                <p>Throughout this curriculum, students have learned to use AI as a thinking partner. Pulling that away in 6.7 would be inconsistent and would tell students that AI is for analytical work but real creative work has to be solo — which isn't the message Conceptual Academy stands for. At the same time, this lesson has a specific craft requirement: the empathetic imagination work the lesson aims for can't happen if students immediately defer to AI for the scenario, the character's reaction, and the prose. Recall Lesson 5.6's insight: the most probable word is the most ordinary one. For a Kafkaesque scene about being processed by an opaque system, ordinary prose kills it. Generic AI output is exactly the wrong register.</p>
+
+                <h3>Three Pathways for Generating Ideas</h3>
+                <p>Students have three legitimate ways to develop their scenarios. Naming all three explicitly helps students who would otherwise default to AI as the path of least resistance.</p>
+
+                <table>
+                    <tr>
+                        <th>Pathway</th>
+                        <th>What It Looks Like</th>
+                        <th>When It's Best</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Solo imagination</strong></td>
+                        <td>Student sits quietly with the blank page, thinks about their character, brainstorms in their head or on paper</td>
+                        <td>The student already has a character with momentum; they want their first instincts to drive the scene</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peer brainstorming</strong></td>
+                        <td>Two or three students bounce ideas off each other for a few minutes — "what would your character do if..."</td>
+                        <td>The student gets unstuck better through conversation than alone; the energy of another person's curiosity helps</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AI collaboration</strong></td>
+                        <td>Student uses AI to brainstorm scenarios, develop details, work through drafts</td>
+                        <td>The student is genuinely stuck after trying solo or peer brainstorming; AI helps push past the blank page</td>
+                    </tr>
+                </table>
+
+                <div class="tip-box">
+                    <h4>Encourage Peer Brainstorming Actively</h4>
+                    <p>Peer brainstorming is a particularly good option that students may not think of on their own. Hearing "what would your character do?" from a friend lands differently than asking yourself the same question — and it doesn't carry the "AI gives you the answer" risk of going straight to a chatbot. During scenario selection time, consider explicitly inviting students to turn to a neighbor for two minutes if they're stuck. You might also pair students who have established characters with students who are struggling to invent one.</p>
+                </div>
+
+                <h3>The Sequence That Works Best</h3>
+                <p>The order matters. <strong>Solo first, peers next, AI last.</strong> Students who jump straight to AI for the initial idea often produce scenes that feel generic — recognizable as Kafkaesque-by-template rather than authentically imagined. Students who try their own brain first, then talk to a peer, then bring AI in for help with specifics, produce work that feels like theirs.</p>
+
+                <p>This isn't a rule to police. It's a craft principle to model. The opening script (in the Facilitation section) communicates this to students invitingly — not as a restriction, but as advice from someone who knows what produces good scenes.</p>
+
+                <h3>What Good vs. Counterproductive AI Use Looks Like</h3>
+
+                <table>
+                    <tr>
+                        <th>Good Use</th>
+                        <th>Counterproductive Use</th>
+                    </tr>
+                    <tr>
+                        <td>"Help me think of three different ways my character might first learn about the rejection."</td>
+                        <td>"Write me a scene where a character gets rejected by an AI."</td>
+                    </tr>
+                    <tr>
+                        <td>"I have this paragraph but it feels flat. What's missing?"</td>
+                        <td>(Pasting AI's output directly into the scene without editing)</td>
+                    </tr>
+                    <tr>
+                        <td>"My character is angry but I keep writing 'she was angry.' Help me show it instead of telling it."</td>
+                        <td>"Make this scene more emotional."</td>
+                    </tr>
+                    <tr>
+                        <td>"I'm stuck on the aftermath. What might my character do days later that shows the experience changed her?"</td>
+                        <td>"Finish the scene for me."</td>
+                    </tr>
+                </table>
+
+                <p>The pattern: good AI use is targeted, specific, and keeps the student in the driver's seat. Counterproductive use abdicates creative authorship.</p>
+
+                <h3>Claude Artifacts (If Students Are Using Claude)</h3>
+                <p>Students using Claude can keep their evolving scene in an Artifact and use Claude to suggest revisions, push back on weak passages, and identify spots where the prose has gone generic. This is closer to how working writers actually use AI tools — as an editor on call rather than a ghostwriter. For students using other tools, the equivalent is keeping the draft in a separate document tab and copy-pasting passages into the chat for feedback.</p>
+            </section>
+
+            <!-- OBJECTIVES SECTION -->
+            <section id="objectives" class="section">
+                <h2>Learning Objectives</h2>
+                <p>By the end of this lesson, students will be able to:</p>
+                <ol>
+                    <li>Translate conceptual understanding of AI decision-making into narrative form</li>
+                    <li>Write a scene that captures the experiential dimension of algorithmic decisions (discovery, reaction, search for understanding, recourse, aftermath)</li>
+                    <li>Develop initial scenarios and emotional core through their own imagination, then use AI appropriately as a writing collaborator while maintaining their own voice and creative control</li>
+                    <li>Identify patterns across classmates' scenarios that reflect Chapter 6 themes</li>
+                    <li>Reflect on how narrative perspective shapes understanding of AI systems</li>
+                </ol>
+            </section>
+
+            <!-- MATERIALS SECTION -->
+            <section id="materials" class="section">
+                <h2>Materials Needed</h2>
+                <ul>
+                    <li>Student lesson handout (Lesson 6.7)</li>
+                    <li>Field journals</li>
+                    <li>Access to students' AI tool (Claude, ChatGPT, Gemini, etc.) for writing support</li>
+                    <li>Writing materials (devices or paper, depending on your setup)</li>
+                    <li>Timer for writing period</li>
+                    <li>Whiteboard or display for Class Comparison notes</li>
+                </ul>
+
+                <h3>Student Preparation</h3>
+                <p>Students should come to class with:</p>
+                <ul>
+                    <li>A character they've been developing (from earlier creative work in the course)</li>
+                    <li>Basic familiarity with their character's world, circumstances, and personality</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>If Students Don't Have a Character</h4>
+                    <p>Some students may not have a developed character from previous work. Options:</p>
+                    <ul>
+                        <li>They can create a simple character on the spot (name, age, situation)</li>
+                        <li>They can write about a fictional version of themselves</li>
+                        <li>They can borrow a character type from fiction they know</li>
+                        <li>They can pair with a peer who has a character and write a scene about that peer's character (with permission)</li>
+                    </ul>
+                    <p>The scene doesn't require deep character history — it needs a person with enough specificity to react meaningfully to events.</p>
+                </div>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>Preparation</h2>
+                <h3>Before Class</h3>
+                <ul>
+                    <li>Review the prompt options in Section C so you can help students who get stuck</li>
+                    <li>Consider which Chapter 6 concepts might surface in student work (and be ready to name them during Class Comparison)</li>
+                    <li>Decide whether students will write digitally or on paper</li>
+                    <li>Prepare to project the five beats framework (Section D) for reference during writing time</li>
+                    <li>Decide where you stand on AI use today — this guide recommends "imagination first, AI as collaborator" (see the Imagination First section above)</li>
+                </ul>
+
+                <h3>Key Background: The Assignment</h3>
+                <p>Students write a ~300-word scene in which their character experiences an AI decision. The decision can be:</p>
+                <ul>
+                    <li><strong>Positive:</strong> An opportunity, connection, or unexpected success</li>
+                    <li><strong>Negative:</strong> A rejection, flag, or unexplained barrier</li>
+                    <li><strong>Ambiguous:</strong> An outcome whose cause or fairness remains unclear</li>
+                </ul>
+                <p>The three-way split is intentional — it prevents students from defaulting to dystopian narratives and acknowledges that AI decisions can be beneficial, harmful, or genuinely uncertain.</p>
+
+                <div class="warning-box">
+                    <h4>The 70% Rule</h4>
+                    <p>Students may use AI for brainstorming, developing details, and drafting support. Remind them of the 70% rule: their ideas, their character, and their voice should drive the scene. AI can help develop and polish, but the emotional core should come from the student.</p>
+                </div>
+
+                <h3>Genre Considerations</h3>
+                <p>Some students will be writing in genres that don't easily accommodate "AI decides about my character" — historical fiction set before computers existed, high fantasy, mythological retellings. The lesson handles this by making the AI scenario optional standalone work ("can be separate from your main literary work"). Reassure these students explicitly: <em>"Your scene today doesn't have to fit your novel. Treat it as a side project — your character meets the modern world, even if your novel doesn't."</em></p>
+
+                <h3>Emotional Weight</h3>
+                <p>Some scenarios will resonate hard for some students. The "applied for something important like school, housing, a loan is denied" prompt may land directly on students whose families have experienced exactly this. The "banned from a platform" scenario hits a generation that lives much of their social life on platforms and has likely seen friends shadowbanned or removed. This isn't a problem — it's actually evidence of pedagogical success — but be prepped for students who choose scenarios that reveal more about their own lives than they expected. Light-touch responses are best: validate the writing, don't probe the personal connection unless the student opens it.</p>
+            </section>
+
+            <!-- LESSON FLOW SECTION -->
+            <section id="lesson-flow" class="section">
+                <h2>Lesson Flow and Timeline</h2>
+                <div class="timeline">
+                    <h3>Suggested 50-Minute Structure</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00-0:08<br>(8 min)</div>
+                        <div class="timeline-content">
+                            <strong>Opening and Assignment Overview</strong>
+                            <ul>
+                                <li>Frame creative writing as a way of understanding</li>
+                                <li>Walk through the assignment and options</li>
+                                <li>Review the five beats framework</li>
+                                <li>Clarify the three pathways for idea generation (solo, peer, AI) and the imagination-first sequence</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:08-0:13<br>(5 min)</div>
+                        <div class="timeline-content">
+                            <strong>Scenario Selection</strong>
+                            <ul>
+                                <li>Students sit with the blank page first — solo think time, no writing yet</li>
+                                <li>Invite students who are stuck after a couple of minutes to turn to a neighbor for peer brainstorming</li>
+                                <li>AI is available for students still stuck after solo + peer attempts</li>
+                                <li>Circulate to help students who need a starting nudge</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:13-0:42<br>(29 min)</div>
+                        <div class="timeline-content">
+                            <strong>Writing Time</strong>
+                            <ul>
+                                <li>Students write their scenes</li>
+                                <li>AI available as collaborator for development, revision, and unsticking</li>
+                                <li>Teacher circulates, offers encouragement, helps unstick</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:42-0:48<br>(6 min)</div>
+                        <div class="timeline-content">
+                            <strong>Class Comparison</strong>
+                            <ul>
+                                <li>Students share scenarios (1-2 sentences each)</li>
+                                <li>Facilitate pattern discussion</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:48-0:50<br>(2 min)</div>
+                        <div class="timeline-content">
+                            <strong>Field Journal Assignment</strong>
+                            <ul>
+                                <li>Point students to reflection prompts</li>
+                                <li>Reflections completed after class</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>Detailed Facilitation Guide</h2>
+                
+                <h3>Opening (8 minutes)</h3>
+                <div class="script-box">
+                    <div class="script-label">Suggested Opening Script</div>
+                    <p>"Throughout Chapter 6, we've analyzed AI decision-making — fairness definitions, accountability gaps, stakeholder perspectives. Today we're going to understand these systems a different way: through story.</p>
+                    <p>You're going to write a scene in which your character experiences an AI decision. Not analyzes it, not debates it — experiences it. What does it feel like to be rejected by a system you can't see? Or accepted, without knowing why? Or caught in something ambiguous where you'll never know what really happened?</p>
+                    <p>This scene doesn't have to become part of your main creative project. Think of it as a side story — a moment in your character's life that reveals who they are and how they respond to forces beyond their control."</p>
+                </div>
+
+                <h3>Walking Through the Assignment</h3>
+                <p>Briefly review:</p>
+                <ul>
+                    <li><strong>The three categories:</strong> Positive, negative, or ambiguous. Emphasize that positive and ambiguous options exist — not every AI story needs to be dystopian.</li>
+                    <li><strong>The prompt options:</strong> Read a few examples from Section C. Make clear these are suggestions, not requirements.</li>
+                    <li><strong>The five beats:</strong> Discovery, immediate reaction, attempt to understand, search for recourse, aftermath. Project these for reference. Emphasize: "You don't need all five, and they don't need to be in this order."</li>
+                </ul>
+
+                <h3>The Imagination-First Script</h3>
+                <p>This is the new piece worth communicating clearly to students. The tone is invitational — coaching, not policing.</p>
+
+                <div class="script-box">
+                    <div class="script-label">On Generating Ideas — Suggested Script</div>
+                    <p>"Before you turn to AI for help, sit with the blank page for a few minutes. Try to feel your way into your character's experience. What does the moment of discovery look like in your imagination? What's the first physical sensation — a tightening in the chest, a strange numbness, the weird calm of denial?</p>
+                    <p>The most memorable moments in this kind of scene almost always come from your own imagination first. AI is a useful collaborator for getting unstuck, building out details, or suggesting alternatives — but the spark needs to be yours. Give yourself the gift of trying it on your own first.</p>
+                    <p>If you sit with it for a few minutes and you're still stuck, turn to a neighbor and brainstorm together. Hearing 'what would your character do?' from a friend can unlock things that asking yourself can't. And if you're still stuck after that, AI is there to help you push past the blank page. Just remember: solo first, peers next, AI last."</p>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Naming the Craft Reason</h4>
+                    <p>If students push back ("why can't I just ask AI right away?"), name the craft reason directly: <em>"AI's first draft will be generic — that's how it works, it produces statistical averages. But generic prose is exactly the wrong register for a scene about being processed by an opaque system. The small, specific details that make this kind of scene land almost always have to come from a real human imagination, not a probability distribution. Try yours first."</em></p>
+                </div>
+
+                <h3>Scenario Selection (5 minutes)</h3>
+                <p>Give students time to decide on their scenario before they start writing — and structure that time around the imagination-first sequence.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Instructions</div>
+                    <p>"Take the next few minutes to choose your scenario. First couple of minutes: solo. Just sit with it. Think about your character — what kind of AI decision would they realistically encounter? What would hit them hardest, or surprise them most?</p>
+                    <p>If you're still stuck after that, turn to a neighbor and brainstorm together for a minute or two. After that, AI is fair game.</p>
+                    <p>Don't start writing yet. Just decide what's going to happen to your character."</p>
+                </div>
+
+                <p>Circulate during this time. Students who struggle to choose often need just one question:</p>
+                <ul>
+                    <li>"What does your character want most right now? What if an algorithm stood in the way — or unexpectedly helped?"</li>
+                    <li>"What's your character afraid of? What if that fear came true through a process they couldn't understand?"</li>
+                    <li>"Who's sitting next to you? Talk to them for two minutes — what do they think your character would do?"</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>Strategic Peer Pairing</h4>
+                    <p>If you notice students who consistently struggle with creative tasks, you can quietly pair them with strong peer brainstormers during scenario selection. The goal isn't to assign partners formally — just to nudge a pairing that will produce a productive 2-minute conversation.</p>
+                </div>
+            </section>
+
+            <!-- WRITING TIME SECTION -->
+            <section id="writing-time" class="section">
+                <h2>Writing Time (~29 minutes)</h2>
+
+                <h3>Your Role During Writing</h3>
+                <p>This is primarily independent work time. Your role is to:</p>
+                <ul>
+                    <li><strong>Protect the quiet:</strong> Keep the room conducive to focused writing</li>
+                    <li><strong>Circulate and encourage:</strong> Check in briefly with students, especially those who seem stuck</li>
+                    <li><strong>Unstick without directing:</strong> Help students move forward without taking over their creative choices</li>
+                    <li><strong>Monitor AI use:</strong> Ensure students are using AI as a collaborator, not a ghostwriter</li>
+                </ul>
+
+                <h3>Helping Stuck Students</h3>
+                <p>Common stuck points and how to help:</p>
+
+                <table>
+                    <tr>
+                        <th>Stuck Point</th>
+                        <th>Helpful Question</th>
+                    </tr>
+                    <tr>
+                        <td>"I don't know how to start"</td>
+                        <td>"Start with the moment your character finds out. Where are they? What do they see or hear?"</td>
+                    </tr>
+                    <tr>
+                        <td>"I don't know what happens next"</td>
+                        <td>"What would your character do first? Would they try to understand? Get angry? Shut down? Go along with it?"</td>
+                    </tr>
+                    <tr>
+                        <td>"It's not long enough"</td>
+                        <td>"What's your character feeling but not saying? What do they notice about the world around them?"</td>
+                    </tr>
+                    <tr>
+                        <td>"It's too long"</td>
+                        <td>"What's the emotional center of this scene? Cut anything that doesn't serve that moment."</td>
+                    </tr>
+                    <tr>
+                        <td>"I don't like what I wrote"</td>
+                        <td>"What feels wrong? Sometimes the draft that feels wrong is pointing you toward what you actually want to say."</td>
+                    </tr>
+                    <tr>
+                        <td>"It feels generic"</td>
+                        <td>"Where could a small specific detail land harder than a big general statement? An email subject line. A specific time on a clock. The exact wording of a notification."</td>
+                    </tr>
+                </table>
+
+                <div class="tip-box">
+                    <h4>Time Checks</h4>
+                    <p>Announce time remaining at 15 minutes and 5 minutes. Some students will need the pressure of a deadline to finish; others will need reassurance that they have time to develop their scene.</p>
+                </div>
+
+                <h3>Monitoring AI Use</h3>
+                <p>Watch for signs that AI is doing too much of the work:</p>
+                <ul>
+                    <li>Student copies and pastes large blocks without editing</li>
+                    <li>The voice suddenly shifts to something generic or corporate-sounding</li>
+                    <li>Student seems disengaged from their own writing process</li>
+                    <li>Student's scene reads as if it could be anyone's character — no specificity that ties it to <em>this</em> person they've been developing</li>
+                </ul>
+                <p>If you notice this, a gentle redirect: "That's a good start from the AI. Now make it sound like your character. What would <em>they</em> actually say or think? What detail would only your character notice?"</p>
+
+                <div class="highlight-box">
+                    <h4>The Test of Specificity</h4>
+                    <p>When in doubt about whether a passage came from the student's imagination or AI, ask: <em>"Could this paragraph have been about anyone's character, or is it about yours?"</em> AI prose tends toward the universal — sad person gets sad news, feels sad. Student prose, when authentic, has specificity AI usually misses: the particular way <em>this</em> character would respond, the detail that only makes sense for <em>this</em> person.</p>
+                </div>
+
+                <h3>Cross-Model Note</h3>
+                <p>Different AI tools have different default tones for emotional and literary writing. Some lean toward purple prose; some lean toward dry detachment; some hit the lightly melancholy register reasonably well. Students will notice variation if they compare. That observation is itself worth surfacing during Class Comparison if it comes up — different AIs have different "default voices," which is another way of saying different statistical centers in their training data.</p>
+            </section>
+
+            <!-- CLASS COMPARISON SECTION -->
+            <section id="comparison" class="section">
+                <h2>Class Comparison (6 minutes)</h2>
+
+                <h3>Quick Share Format</h3>
+                <p>Students share their scenario only — not their full scene. This takes 1-2 sentences each. Preserve this structure rather than morphing it into "let's read everyone's scene." The one-sentence format protects students from having to read tender drafts aloud while still surfacing patterns across the class.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Instructions</div>
+                    <p>"We're going to go around quickly. In one or two sentences, tell us: what happened to your character? Don't read your whole scene — just tell us the situation.</p>
+                    <p>As you listen, notice patterns. What kinds of decisions are people writing about? How are characters responding?"</p>
+                </div>
+
+                <p>As students share, you might jot categories on the board:</p>
+                <ul>
+                    <li>Positive / Negative / Ambiguous</li>
+                    <li>Domain (hiring, school, platform, benefits, etc.)</li>
+                    <li>Character response (fought back, accepted, confused, etc.)</li>
+                </ul>
+
+                <h3>Pattern Discussion</h3>
+                <p>After sharing, facilitate briefly using Section G's questions:</p>
+
+                <div class="script-box">
+                    <div class="script-label">Discussion Questions</div>
+                    <p>"What patterns do we see? Did more people write positive or negative experiences? Why do you think that is?"</p>
+                    <p>"How did different characters respond? What does that tell us about who they are?"</p>
+                    <p>"Here's an interesting question: How is an algorithmic decision different from a human decision in a story — even when the outcome is the same?"</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>The Key Insight</h4>
+                    <p>The last question often surfaces the core difference: algorithmic decisions are often <em>invisible</em> and <em>unexplainable</em> in ways human decisions aren't. A human rejection might feel unfair, but you can imagine the person who made it. An algorithmic rejection comes from nowhere — there's no one to argue with, no face to read, no explanation that satisfies.</p>
+                </div>
+
+                <h3>Connecting to Chapter 6</h3>
+                <p>If time permits, explicitly name concepts from earlier lessons that appeared in student work:</p>
+                <ul>
+                    <li>"Several of you wrote about characters who couldn't get an explanation — that's the <em>limited visibility</em> pattern we discussed in Lesson 6.6."</li>
+                    <li>"I heard a few scenarios where the character wondered if the outcome was fair but couldn't tell — that connects to our <em>competing fairness definitions</em> from Lesson 6.4."</li>
+                    <li>"Some characters tried to appeal and hit a wall — that's the <em>accountability gap</em> in action."</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>Chapter 6 Capstone Framing</h4>
+                    <p>This is the last lesson of Chapter 6. The Class Comparison is doing genuine synthesis work — looking across student work to identify thematic patterns. Frame it that way: "We've spent the whole chapter analyzing AI systems from the outside. Today's stories show what those systems look like from inside. Both kinds of understanding matter — and they reinforce each other."</p>
+                </div>
+            </section>
+
+            <!-- ASSESSMENT SECTION -->
+            <section id="assessment" class="section">
+                <h2>Assessment and Mastery Points</h2>
+
+                <h3>Field Journal Prompts</h3>
+                <p>Students complete these reflections after class:</p>
+                <ol>
+                    <li>What scenario did you choose for your character, and why?</li>
+                    <li>What was the hardest part of writing this scene? What did you discover about your character in the process?</li>
+                    <li>In the class comparison, what struck you about how other students approached this assignment?</li>
+                    <li>Does writing about an AI decision from your character's perspective change how you think about the concepts from Chapter 6? If so, how?</li>
+                </ol>
+
+                <h3>What Strong Responses Include</h3>
+
+                <h4>Scene Assessment:</h4>
+                <div class="perspective-card">
+                    <strong>Strong scenes:</strong> Have a clear situation with specific details; show the character's internal experience (not just external events); demonstrate some arc or movement (even small); feel authentic to the character's voice; engage meaningfully with what an AI decision might look like from the inside.
+                </div>
+
+                <h4>Reflection Prompt 4 (Key Prompt):</h4>
+                <div class="perspective-card">
+                    <strong>Example strong response:</strong> "When we talked about accountability in class, I understood it intellectually — responsibility gets distributed, no one's fully accountable. But when I wrote my character trying to appeal her rejection and getting nowhere, I felt it differently. She wasn't thinking about 'accountability gaps.' She was just frustrated and confused and eventually gave up. Writing from inside that experience made the concept feel real in a way the discussion didn't."
+                </div>
+
+                <h3>Mastery Point Rubric (1-2-3-4)</h3>
+                <table class="rubric-table">
+                    <tr>
+                        <th>Points</th>
+                        <th>Criteria</th>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><strong>Exemplary:</strong> Scene is vivid, specific, and emotionally resonant. Character's experience feels authentic and reveals something about who they are. Writing demonstrates clear creative ownership (not AI-dependent). Reflection connects the creative experience meaningfully to Chapter 6 concepts.</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>Proficient:</strong> Scene has a clear situation and shows character response. Writing is the student's own voice. Reflection addresses prompts thoughtfully with specific references to the scene and class discussion.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>Developing:</strong> Scene is complete but generic or surface-level. Character's internal experience is underdeveloped. Reflection is brief or doesn't connect creative work to conceptual learning.</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td><strong>Beginning:</strong> Scene is incomplete or relies heavily on AI-generated content without personalization. Reflection is missing or off-topic.</td>
+                    </tr>
+                </table>
+
+                <div class="highlight-box">
+                    <h4>Assessment Note</h4>
+                    <p>A score of 3 is full credit. Project Days assess creative engagement and reflection quality, not literary polish. A rough scene with genuine emotional investment is worth more than a polished scene that feels generic or AI-written.</p>
+                </div>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>Potential Challenges</h2>
+
+                <h3>Challenge: Student doesn't have a character</h3>
+                <p><strong>Response:</strong> "That's okay — you can create one quickly. Give me a name, an age, and one thing they care about. That's enough to write a scene. Or write about a fictional version of yourself — someone like you, but not exactly you. Or pair with a neighbor and write about their character."</p>
+
+                <h3>Challenge: Student says "I'm not a good writer"</h3>
+                <p><strong>Response:</strong> "This isn't about being a good writer. It's about imagining what your character would experience. Just tell me what happens to them, in whatever words come naturally. You can polish later."</p>
+
+                <h3>Challenge: Student jumps to AI immediately for the initial idea</h3>
+                <p><strong>Response:</strong> "Hold on — give yourself a chance to imagine it first. What does <em>your</em> brain think happens to your character? Try for two minutes on your own, then talk to a neighbor if you're stuck. AI can help with the writing, but the spark should be yours. The scenes that work best in this lesson always come from a student's own imagination first."</p>
+
+                <h3>Challenge: Student relies too heavily on AI during writing</h3>
+                <p><strong>Response:</strong> "I see the AI gave you some material to work with. Now make it yours. What would your character actually think? How would they say this? Change anything that doesn't sound like them. Look for the small specific details only <em>you</em> would think of — those are the parts that make a scene land."</p>
+
+                <h3>Challenge: Student writes only external events, no interiority</h3>
+                <p><strong>Response:</strong> "You've told me what happened. Now tell me what your character felt. What went through their head when they got that notification? What did they want to do? What did they actually do?"</p>
+
+                <h3>Challenge: Student finishes very quickly</h3>
+                <p><strong>Response:</strong> "Great start. Now go deeper. Read it back — where could you add more sensory detail? Where is your character's reaction underdeveloped? What are they not saying out loud?"</p>
+
+                <h3>Challenge: Student can't finish in time</h3>
+                <p><strong>Response:</strong> "That's okay — write as much as you can. You can note in brackets what would happen next. The goal is to capture the experience, not to have a perfect finished product."</p>
+
+                <h3>Challenge: All scenarios are negative/dystopian</h3>
+                <p><strong>Response during Class Comparison:</strong> "I notice most of us wrote negative experiences. Why do you think that is? Are there positive AI experiences that would also be interesting to write about? What makes those harder to imagine — or less dramatic?"</p>
+
+                <h3>Challenge: Student writes a scene that resonates personally and gets emotional</h3>
+                <p><strong>Response:</strong> Light touch. Validate the writing without probing the personal connection unless the student opens it: "That's a real piece of writing — it has weight. If you want to talk about anything outside class, I'm available." Then move on. The lesson works whether or not the personal layer surfaces openly.</p>
+            </section>
+
+            <!-- LOOKING AHEAD SECTION -->
+            <section id="looking-ahead" class="section">
+                <h2>Looking Ahead</h2>
+
+                <h3>Connections Across Chapter 6</h3>
+                <p>This Project Day synthesizes Chapter 6's conceptual work through creative practice:</p>
+                <ul>
+                    <li><strong>Hiring, criminal justice, education:</strong> Possible domains for student scenarios</li>
+                    <li><strong>Fairness definitions:</strong> Characters may experience outcomes that feel unfair without knowing which definition was applied</li>
+                    <li><strong>Accountability gaps:</strong> Characters may have no one to appeal to, no explanation to receive</li>
+                    <li><strong>Observed patterns:</strong> Scale, distance, deference, limited visibility may all appear in student work</li>
+                </ul>
+
+                <div class="script-box">
+                    <div class="script-label">Closing Frame</div>
+                    <p>"You've spent Chapter 6 analyzing AI systems from the outside — how they work, who they affect, what makes them fair or unfair. Today you looked from the inside, through your character's eyes. Both perspectives matter. Analysis helps us understand systems; narrative helps us understand experience. The best thinking about AI probably needs both."</p>
+                </div>
+
+                <h3>Creative Project Connection</h3>
+                <p>Remind students that this scene can remain a standalone exercise or be incorporated into their larger creative project. Either choice is valid. The scene may also generate ideas for how AI systems could figure into their main narrative.</p>
+
+                <h3>Key Takeaways to Reinforce</h3>
+                <ol>
+                    <li><strong>Story is a form of understanding:</strong> Narrative and analysis are complementary ways of knowing</li>
+                    <li><strong>AI decisions often feel different from human decisions:</strong> Invisible, unexplainable, with no one to argue with</li>
+                    <li><strong>Small details carry weight:</strong> Specific, concrete moments often resonate more than dramatic events</li>
+                    <li><strong>Character response reveals character:</strong> How someone reacts to forces beyond their control shows who they are</li>
+                    <li><strong>Imagination first:</strong> The most authentic creative work starts with the student's own brain — AI is a great collaborator, but the spark needs to come from inside</li>
+                    <li><strong>Creative work deepens conceptual understanding:</strong> Writing from inside an experience can make abstract concepts feel real</li>
+                </ol>
+            </section>
+
+        </div>
+    </div>
+</body>
+</html>
